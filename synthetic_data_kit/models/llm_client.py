@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 
 from synthetic_data_kit.utils.config import load_config, get_vllm_config
+from security import safe_requests
 
 class LLMClient:
     def __init__(self, 
@@ -47,7 +48,7 @@ class LLMClient:
     def _check_server(self) -> tuple:
         """Check if the VLLM server is running and accessible"""
         try:
-            response = requests.get(f"{self.api_base}/models", timeout=5)
+            response = safe_requests.get(f"{self.api_base}/models", timeout=5)
             if response.status_code == 200:
                 return True, response.json()
             return False, f"Server returned status code: {response.status_code}"

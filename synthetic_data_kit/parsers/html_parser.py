@@ -6,9 +6,9 @@
 # HTML Parsers
 
 import os
-import requests
 from typing import Dict, Any
 from urllib.parse import urlparse
+from security import safe_requests
 
 class HTMLParser:
     """Parser for HTML files and web pages"""
@@ -30,7 +30,7 @@ class HTMLParser:
         # Determine if file_path is a URL or a local file
         if file_path.startswith(('http://', 'https://')):
             # It's a URL, fetch content
-            response = requests.get(file_path)
+            response = safe_requests.get(file_path)
             response.raise_for_status()
             html_content = response.text
         else:
