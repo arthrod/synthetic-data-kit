@@ -15,6 +15,7 @@ from rich.table import Table
 
 from synthetic_data_kit.utils.config import load_config, get_vllm_config, get_path_config
 from synthetic_data_kit.core.context import AppContext
+from security import safe_requests
 
 # Initialize Typer app
 app = typer.Typer(
@@ -57,7 +58,7 @@ def system_check(
     
     with console.status(f"Checking VLLM server at {api_base}..."):
         try:
-            response = requests.get(f"{api_base}/models", timeout=2)
+            response = safe_requests.get(f"{api_base}/models", timeout=2)
             if response.status_code == 200:
                 console.print(f" VLLM server is running at {api_base}", style="green")
                 console.print(f"Available models: {response.json()}")
@@ -150,7 +151,7 @@ def create(
     
     # Check server first
     try:
-        response = requests.get(f"{api_base}/models", timeout=2)
+        response = safe_requests.get(f"{api_base}/models", timeout=2)
         if response.status_code != 200:
             console.print(f"L Error: VLLM server not available at {api_base}", style="red")
             console.print("Please start the VLLM server with:", style="yellow")
@@ -217,7 +218,7 @@ def curate(
     
     # Check server first
     try:
-        response = requests.get(f"{api_base}/models", timeout=2)
+        response = safe_requests.get(f"{api_base}/models", timeout=2)
         if response.status_code != 200:
             console.print(f"L Error: VLLM server not available at {api_base}", style="red")
             console.print("Please start the VLLM server with:", style="yellow")
